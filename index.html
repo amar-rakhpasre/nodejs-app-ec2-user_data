@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EC2 Instance Info</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; }
+        th, td { padding: 20px; }
+    </style>
+</head>
+<body>
+    <h1>EC2 Instance Metadata Of training-site</h1>
+
+    <table style="width:100%">
+        <tr>
+            <th>Instance ID</th>
+            <th>Private IP</th>
+            <th>Public IP</th>
+        </tr>
+        <tr id="data-row">
+            <td>Loading...</td>
+            <td>Loading...</td>
+            <td>Loading...</td>
+        </tr>
+    </table>
+
+    <script>
+        fetch('/api/metadata')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('data-row').innerHTML = `
+                    <td>${data.instanceId}</td>
+                    <td>${data.privateIp}</td>
+                    <td>${data.publicIp}</td>
+                `;
+            })
+            .catch(err => {
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
+
